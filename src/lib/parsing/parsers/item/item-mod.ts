@@ -1,7 +1,7 @@
 import {
   itemModGameDataSchema,
   type ItemModGameData,
-} from '$lib/parsing/schemas/items/item-mod.gamedata.js';
+} from '#lib/parsing/schemas/items/item-mod.gamedata.js';
 import { Parser } from '../parser.js';
 
 export class ItemModParser extends Parser<ItemModGameData> {

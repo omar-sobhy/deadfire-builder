@@ -1,7 +1,7 @@
 import {
   statusEffectManagerGameDataSchema,
   type StatusEffectManagerGameData,
-} from '$lib/parsing/schemas/status-effect/gamedata/status-effect-manager.gamedata.js';
+} from '#lib/parsing/schemas/status-effect/gamedata/status-effect-manager.gamedata.js';
 import { Parser } from '../parser.js';
 
 export class StatusEffectManagerParser extends Parser<StatusEffectManagerGameData> {

@@ -1,16 +1,16 @@
 <script lang="ts">
-  import * as Card from '$lib/components/ui/card/index.js';
-  import * as Select from '$lib/components/ui/select/index.js';
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import * as Select from '#lib/components/ui/select/index.js';
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
 
-  import type { AbilityUnlockDto } from '$lib/dtos/progression/ability-unlock.dto.js';
+  import type { AbilityUnlockDto } from '#lib/dtos/progression/ability-unlock.dto.js';
   import { UnlockStyle } from '../../types/enums/unlock-style.js';
   import AbilityIcon from './ability-icon.svelte';
   import AbilitySelector from './ability-selector.svelte';
   import { Button } from './ui/button/index.js';
-  import { getDeadfireContext } from '$lib/context.svelte.js';
-  import { unlockIsFor } from '$lib/utils.js';
+  import { getDeadfireContext } from '#lib/context.svelte.js';
+  import { unlockIsFor } from '#lib/utils.js';
 
   const context = getDeadfireContext()();
 
@@ -99,8 +99,6 @@
 
       powerLevels[u.minimumPowerLevel].push(u);
     }
-
-    $inspect(powerLevels);
 
     return powerLevels;
   }
@@ -314,11 +312,11 @@
               Auto-added abilities
             </Card.Header>
             <Card.Content>
-              {#each autoClassUnlocks as ability}
+              {#each autoClassUnlocks as ability, index (index)}
                 <AbilityIcon {ability} />
               {/each}
               {#if autoMulticlassUnlocks}
-                {#each autoMulticlassUnlocks as ability}
+                {#each autoMulticlassUnlocks as ability, index (index)}
                   <AbilityIcon {ability} />
                 {/each}
               {/if}

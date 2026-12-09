@@ -1,13 +1,13 @@
-import { DeadfireDbInstance } from '$lib/server/db-instance.js';
-import { error, json, type RequestHandler } from '@sveltejs/kit';
+import { DeadfireDbInstance } from '#lib/server/db-instance.js';
+import { error, type RequestHandler } from '@sveltejs/kit';
 import { zSavedBuild, type SavedBuild } from '../../types/saved-build.js';
-import type { CouchdbModel } from '$lib/db/couchdb/model.js';
+import type { CouchdbModel } from '#lib/db/couchdb/model.js';
 import z from 'zod';
 
 export const GET: RequestHandler = async ({ url }) => {
   const buildId = url.searchParams.get('build');
   if (!buildId) {
-    error(400, { message: 'Missing buildId' });
+    error(400, 'Missing buildId');
   }
 
   const db = await DeadfireDbInstance();
@@ -15,9 +15,9 @@ export const GET: RequestHandler = async ({ url }) => {
   try {
     const build = await db.savedBuilds.get({ id: buildId });
 
-    return json(build);
+    return Response.json(build);
   } catch {
-    error(404, { message: 'Invalid buildId' });
+    error(404, 'Invalid buildId');
   }
 };
 
@@ -30,8 +30,7 @@ export const POST: RequestHandler = async ({ request }) => {
 
   const result = schema.safeParse(data);
   if (!result.success) {
-    error(400, {
-      message: 'Invalid body.',
+    error(400, 'Invalid body.', {
       data: { type: 'invalid-build', data: z.treeifyError(result.error) },
     });
   }
@@ -49,5 +48,5 @@ export const POST: RequestHandler = async ({ request }) => {
     ],
   });
 
-  return json({ id: rows[0].id });
+  return Response.json({ id: rows[0].id });
 };

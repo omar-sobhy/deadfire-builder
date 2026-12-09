@@ -1,4 +1,4 @@
-import type { GenericAttackDto } from '$lib/dtos/attack/base-attack.dto.js';
+import type { GenericAttackDto } from '#lib/dtos/attack/base-attack.dto.js';
 import { CouchdbModel } from '../model.js';
 
 export class Attack extends CouchdbModel<GenericAttackDto> {

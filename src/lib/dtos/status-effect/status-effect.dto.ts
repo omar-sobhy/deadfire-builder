@@ -1,4 +1,4 @@
-import type { RaceType } from '$lib/parsing/schemas/index.js';
+import type { RaceType } from '#lib/parsing/schemas/index.js';
 import type { DamageType } from '../../../types/enums/damage-type.js';
 import type { DurationType } from '../../../types/enums/duration-type.js';
 import type { HitType } from '../../../types/enums/hit-type.js';

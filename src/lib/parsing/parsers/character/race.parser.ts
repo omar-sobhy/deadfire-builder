@@ -1,5 +1,5 @@
-import { raceGameDataSchema, type RaceGameData } from '$lib/parsing/schemas/index.js';
-import { Logger } from '$lib/utils.js';
+import { raceGameDataSchema, type RaceGameData } from '#lib/parsing/schemas/index.js';
+import { Logger } from '#lib/utils.js';
 import { Parser } from '../parser.js';
 
 export class RaceParser extends Parser<RaceGameData> {

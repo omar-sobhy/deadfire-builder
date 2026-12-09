@@ -1,16 +1,16 @@
-import type { AbilityUnlockDto } from '$lib/dtos/progression/ability-unlock.dto.js';
+import type { AbilityUnlockDto } from '#lib/dtos/progression/ability-unlock.dto.js';
 import {
   progressionTableManagerGameDataSchema,
   type ProgressionTableManagerGameData,
-} from '$lib/parsing/schemas/global/gamedata/progression-table-manager.gamedata.js';
-import { conditionalCallSchema } from '$lib/parsing/schemas/progression/components/base-progression.component.js';
-import type { ClassProgressionGameData } from '$lib/parsing/schemas/progression/gamedata/class-progression.gamedata.js';
+} from '#lib/parsing/schemas/global/gamedata/progression-table-manager.gamedata.js';
+import { conditionalCallSchema } from '#lib/parsing/schemas/progression/components/base-progression.component.js';
+import type { ClassProgressionGameData } from '#lib/parsing/schemas/progression/gamedata/class-progression.gamedata.js';
 import type z from 'zod';
 import { Parser } from '../parser.js';
 import {
   isRegularConditional,
   type ConditionalDto,
-} from '$lib/dtos/progression/conditional.dto.js';
+} from '#lib/dtos/progression/conditional.dto.js';
 
 export class ProgressionTableManagerParser extends Parser<ProgressionTableManagerGameData> {
   public override readonly parser = progressionTableManagerGameDataSchema;

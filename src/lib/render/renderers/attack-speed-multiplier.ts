@@ -1,4 +1,4 @@
-import type { StatusEffectDto } from '$lib/dtos/status-effect/status-effect.dto.js';
+import type { StatusEffectDto } from '#lib/dtos/status-effect/status-effect.dto.js';
 import { StatusEffectType } from '../../../types/enums/status-effect-type.js';
 import { Renderer } from '../renderer.js';
 

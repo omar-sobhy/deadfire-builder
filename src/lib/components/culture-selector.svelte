@@ -1,7 +1,6 @@
 <script lang="ts">
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { getDeadfireContext } from '$lib/context.svelte.js';
-  import type { CultureDto } from '$lib/dtos/character/culture.dto.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { getDeadfireContext } from '#lib/context.svelte.js';
 
   interface Props {
     overflow?: boolean;

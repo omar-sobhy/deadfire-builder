@@ -1,5 +1,5 @@
-import { subraceGameDataSchema, type SubraceGameData } from '$lib/parsing/schemas/index.js';
-import { Logger } from '$lib/utils.js';
+import { subraceGameDataSchema, type SubraceGameData } from '#lib/parsing/schemas/index.js';
+import { Logger } from '#lib/utils.js';
 import { Parser } from '../parser.js';
 
 export class SubraceParser extends Parser<SubraceGameData> {

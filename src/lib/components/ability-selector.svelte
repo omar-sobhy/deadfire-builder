@@ -1,12 +1,12 @@
 <script lang="ts">
-  import type { AbilityUnlockDto } from '$lib/dtos/progression/ability-unlock.dto.js';
+  import type { AbilityUnlockDto } from '#lib/dtos/progression/ability-unlock.dto.js';
   import cytoscape, { type Core, type ElementDefinition, type NodeSingular } from 'cytoscape';
   import { UnlockStyle } from '../../types/enums/unlock-style.js';
   import * as Dialog from './ui/dialog/index.js';
   import AbilityDescription from './ability-description.svelte';
-  import { getDeadfireContext } from '$lib/context.svelte.js';
+  import { getDeadfireContext } from '#lib/context.svelte.js';
   import Button from './ui/button/button.svelte';
-  import { makeSvg } from '$lib/utils.js';
+  import { makeSvg } from '#lib/utils.js';
   import { onMount, untrack } from 'svelte';
 
   interface Props {
@@ -53,6 +53,7 @@
     $derived(context);
 
   let usedPoints = $derived.by(() => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     (void selectedClass, void selectedMulticlass);
 
     return 0;
@@ -103,8 +104,10 @@
 
   let passivesContainer: HTMLDivElement | undefined = $state();
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   let activesCy: cytoscape.Core | undefined = $state();
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   let passivesCy: cytoscape.Core | undefined = $state();
 
   onMount(() => {
@@ -136,7 +139,7 @@
   });
 
   function makeCy(abilities: AbilityUnlockDto[][], el: HTMLDivElement) {
-    const sortedPowerLevels = abilities.map((l, index) => {
+    const sortedPowerLevels = abilities.map((l) => {
       return l.sort((lhs, rhs) => {
         const lhsName = lhs.addedAbility!.displayName;
         const rhsName = rhs.addedAbility!.displayName;
@@ -265,7 +268,7 @@
         }
       }
 
-      const { div, popper } = makePopper(n, tree, cy, rendered);
+      const { div } = makePopper(n, tree, cy, rendered);
 
       n.on('mouseover', () => {
         div.classList.remove('hidden');
@@ -499,6 +502,7 @@
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   function deselect(id: string, node: NodeSingular, cy: cytoscape.Core) {
     const index = selectedAbilities.findIndex((a) => a.id === id);
 
@@ -628,7 +632,7 @@
   function resetToLevel(level: number) {
     const index = selectedAbilities.findIndex((a) => a.level === level);
 
-    const toRemove = selectedAbilities.splice(index);
+    selectedAbilities.splice(index);
 
     context.currentLevel = level;
   }
@@ -691,7 +695,7 @@
 
       const { addedAbility } = unlock;
 
-      const { id, icon } = addedAbility!;
+      const { id } = addedAbility!;
 
       const descendants = findDescendants(this.levels, id);
 
@@ -828,7 +832,7 @@
     }
 
     buildNodes() {
-      for (const [key, value] of this.slots.entries()) {
+      for (const [, value] of this.slots.entries()) {
         const { index, level, data } = value;
 
         const addedAbility = data.node.addedAbility!;

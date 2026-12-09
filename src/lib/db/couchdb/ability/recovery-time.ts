@@ -1,4 +1,4 @@
-import type { RecoveryTimeDto } from '$lib/dtos/attack/recovery-time.dto.js';
+import type { RecoveryTimeDto } from '#lib/dtos/attack/recovery-time.dto.js';
 import { CouchdbModel } from '../model.js';
 
 export class RecoveryTime extends CouchdbModel<RecoveryTimeDto> {

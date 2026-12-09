@@ -1,9 +1,9 @@
-import type { ItemDto } from '$lib/dtos/items/item.dto.js';
+import type { ItemDto } from '#lib/dtos/items/item.dto.js';
 import {
   equippableGameDataSchema,
   type EquippableGameData,
-} from '$lib/parsing/schemas/items/equippable.gamedata.js';
-import { Logger } from '$lib/utils.js';
+} from '#lib/parsing/schemas/items/equippable.gamedata.js';
+import { Logger } from '#lib/utils.js';
 import { Parser } from '../parser.js';
 
 export class EquippableParser extends Parser<EquippableGameData> {

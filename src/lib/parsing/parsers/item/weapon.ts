@@ -1,8 +1,8 @@
 import {
   weaponGameDataSchema,
   type WeaponGameData,
-} from '$lib/parsing/schemas/items/weapon.gamedata.js';
-import { Logger } from '$lib/utils.js';
+} from '#lib/parsing/schemas/items/weapon.gamedata.js';
+import { Logger } from '#lib/utils.js';
 import { Parser } from '../parser.js';
 
 export class WeaponParser extends Parser<WeaponGameData> {

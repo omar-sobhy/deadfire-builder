@@ -1,11 +1,10 @@
 <script lang="ts">
-  import * as Select from '$lib/components/ui/select/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { stripTags } from '$lib/utils.js';
-  import type { RaceDto } from '$lib/dtos/character/race.dto.js';
-  import type { SubraceDto } from '$lib/dtos/character/subrace.dto.js';
+  import * as Select from '#lib/components/ui/select/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { stripTags } from '#lib/utils.js';
+  import type { SubraceDto } from '#lib/dtos/character/subrace.dto.js';
   import { UnlockStyle } from '../../types/enums/unlock-style.js';
-  import { getDeadfireContext } from '$lib/context.svelte.js';
+  import { getDeadfireContext } from '#lib/context.svelte.js';
 
   const context = getDeadfireContext()();
 
@@ -87,7 +86,7 @@
     <Select.Root
       type="single"
       bind:value={subraceId}
-      onValueChange={(v) => {
+      onValueChange={() => {
         context.selectedSubrace = Object.values(subraces)
           .flat()
           .find((r) => r.id === subraceId)!;
@@ -105,7 +104,7 @@
       </Select.Content>
     </Select.Root>
     <h1>Abilities gained</h1>
-    {#each allAbilities as unlock}
+    {#each allAbilities as unlock, index (index)}
       <p class="text-muted-foreground">
         {#if unlock.addedAbility}
           <span class="italic">

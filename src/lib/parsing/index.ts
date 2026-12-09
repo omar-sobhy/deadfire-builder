@@ -1,9 +1,9 @@
-import { BaseStatsParser } from '$lib/parsing/parsers/character/base-stats.parser.js';
-import { ClassParser } from '$lib/parsing/parsers/character/class.parser.js';
-import { CultureParser } from '$lib/parsing/parsers/character/culture.parser.js';
-import { RaceParser } from '$lib/parsing/parsers/character/race.parser.js';
-import { SubclassParser } from '$lib/parsing/parsers/character/subclass.parser.js';
-import { SubraceParser } from '$lib/parsing/parsers/character/subrace.parser.js';
+import { BaseStatsParser } from '#lib/parsing/parsers/character/base-stats.parser.js';
+import { ClassParser } from '#lib/parsing/parsers/character/class.parser.js';
+import { CultureParser } from '#lib/parsing/parsers/character/culture.parser.js';
+import { RaceParser } from '#lib/parsing/parsers/character/race.parser.js';
+import { SubclassParser } from '#lib/parsing/parsers/character/subclass.parser.js';
+import { SubraceParser } from '#lib/parsing/parsers/character/subrace.parser.js';
 import { GenericAbilityParser } from './parsers/ability/generic-ability.parser.js';
 import { PhraseParser } from './parsers/ability/phrase.parser.js';
 import { StatusEffectParser } from './parsers/status-effect/status-effect.parser.js';
@@ -16,8 +16,8 @@ import { EquippableParser } from './parsers/item/equippable.js';
 import { ItemModParser } from './parsers/item/item-mod.js';
 import { UnlockParser } from './parsers/progression/index.js';
 import { Parser } from './parsers/parser.js';
-import { Logger } from '$lib/utils.js';
-import type { DeadfireDb } from '$lib/db/interfaces/index.js';
+import { Logger } from '#lib/utils.js';
+import type { DeadfireDb } from '#lib/db/interfaces/index.js';
 import { ProgressionTableManagerParser } from './parsers/global/progression-table-manager.parser.js';
 
 export type GameDataFile = {

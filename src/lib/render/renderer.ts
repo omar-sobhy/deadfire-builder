@@ -1,4 +1,4 @@
-import type { StatusEffectDto } from '$lib/dtos/status-effect/status-effect.dto.js';
+import type { StatusEffectDto } from '#lib/dtos/status-effect/status-effect.dto.js';
 import { DurationType } from '../../types/enums/duration-type.js';
 import type { StatusEffectType } from '../../types/enums/status-effect-type.js';
 
@@ -9,7 +9,8 @@ export abstract class Renderer {
 
   public async renderString(
     statusEffect: StatusEffectDto,
-    target: string,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _target: string,
   ): Promise<string | undefined> {
     if (statusEffect.type !== this.type) return undefined;
 

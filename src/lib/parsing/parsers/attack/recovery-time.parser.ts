@@ -1,7 +1,7 @@
 import {
   recoveryTimeGameDataSchema,
   type RecoveryTimeGameData,
-} from '$lib/parsing/schemas/attack/gamedata/recovery-time.gamedata.js';
+} from '#lib/parsing/schemas/attack/gamedata/recovery-time.gamedata.js';
 import { Parser } from '../parser.js';
 
 export class RecoveryTimeParser extends Parser<RecoveryTimeGameData> {

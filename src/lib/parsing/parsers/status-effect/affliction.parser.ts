@@ -1,9 +1,9 @@
-import type { AfflictionDto } from '$lib/dtos/status-effect/affliction.dto.js';
+import type { AfflictionDto } from '#lib/dtos/status-effect/affliction.dto.js';
 import {
   afflictionGameDataSchema,
   type AfflictionGameData,
-} from '$lib/parsing/schemas/status-effect/gamedata/affliction.gamedata.js';
-import { Logger } from '$lib/utils.js';
+} from '#lib/parsing/schemas/status-effect/gamedata/affliction.gamedata.js';
+import { Logger } from '#lib/utils.js';
 import { Parser } from '../parser.js';
 import { StatusEffectParser } from './status-effect.parser.js';
 

@@ -1,24 +1,24 @@
 <script lang="ts">
-  import * as Pagination from '$lib/components/ui/pagination/index.js';
+  import * as Pagination from '#lib/components/ui/pagination/index.js';
   import Icon from '@iconify/svelte';
   import cytoscape from 'cytoscape';
   import cytoscapePopper, { type PopperOptions, type RefElement } from 'cytoscape-popper';
   import { computePosition, flip, limitShift, shift } from '@floating-ui/dom';
-  import { DeadfireContext, setDeadfireContext } from '$lib/context.svelte.js';
+  import { DeadfireContext, setDeadfireContext } from '#lib/context.svelte.js';
   import { toast } from 'svelte-sonner';
 
-  import AttributeSelector from '$lib/components/attribute-selector.svelte';
-  import ClassSelector from '$lib/components/class-selector.svelte';
-  import CultureSelector from '$lib/components/culture-selector.svelte';
-  import RaceSelector from '$lib/components/race-selector.svelte';
-  import SiteHeader from '$lib/components/site-header.svelte';
+  import AttributeSelector from '#lib/components/attribute-selector.svelte';
+  import ClassSelector from '#lib/components/class-selector.svelte';
+  import CultureSelector from '#lib/components/culture-selector.svelte';
+  import RaceSelector from '#lib/components/race-selector.svelte';
+  import SiteHeader from '#lib/components/site-header.svelte';
 
-  import type { SubclassDto } from '$lib/dtos/character/subclass.dto.js';
-  import type { SubraceDto } from '$lib/dtos/character/subrace.dto.js';
+  import type { SubclassDto } from '#lib/dtos/character/subclass.dto.js';
+  import type { SubraceDto } from '#lib/dtos/character/subrace.dto.js';
 
-  import { Renderers } from '$lib/render/index.js';
-  import Summary from '$lib/components/summary.svelte';
-  import { SAVED_BUILD_VERSION } from '$lib/constants.js';
+  import { Renderers } from '#lib/render/index.js';
+  import Summary from '#lib/components/summary.svelte';
+  import { SAVED_BUILD_VERSION } from '#lib/constants.js';
 
   import.meta.glob('/icons/*');
 

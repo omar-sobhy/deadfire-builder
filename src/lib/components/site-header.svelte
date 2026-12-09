@@ -3,12 +3,12 @@
   import MoonIcon from '@lucide/svelte/icons/moon';
   import SaveIcon from '@lucide/svelte/icons/save';
 
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js';
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 
   import { toggleMode } from 'mode-watcher';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { getDeadfireContext } from '$lib/context.svelte.js';
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { getDeadfireContext } from '#lib/context.svelte.js';
+  import * as Dialog from '#lib/components/ui/dialog/index.js';
 
   const context = getDeadfireContext()();
 
@@ -49,6 +49,7 @@
       <Dialog.Title>Data saved</Dialog.Title>
     </Dialog.Header>
     <Dialog.Description>
+      <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
       Link to build: <a href={savedBuildUrl} title="Saved build">{savedBuildUrl}</a>
     </Dialog.Description>
   </Dialog.Content>

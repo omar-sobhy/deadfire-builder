@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Card from '$lib/components/ui/card/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { getDeadfireContext } from '$lib/context.svelte.js';
+  import * as Card from '#lib/components/ui/card/index.js';
+  import { Button } from '#lib/components/ui/button/index.js';
+  import { getDeadfireContext } from '#lib/context.svelte.js';
 
   const statNames = [
     'might',
@@ -28,7 +28,7 @@
       Your attributes are modified by your selected race and culture.
     </Card.Description>
     <Card.Content>
-      {#each statNames as stat}
+      {#each statNames as stat (stat)}
         <div class="mb-2 flex w-full flex-row items-center gap-2">
           <span class="grow capitalize">{stat}</span>
           <p>

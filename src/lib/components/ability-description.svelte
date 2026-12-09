@@ -1,11 +1,11 @@
 <script lang="ts">
   import { StatusEffectChildUsageType } from '../../types/enums/status-effect-child-usage-type.js';
 
-  import type { AbilityDto } from '$lib/dtos/ability/ability.dto.js';
-  import type { AbilityUnlockDto } from '$lib/dtos/progression/ability-unlock.dto.js';
-  import type { StatusEffectDto } from '$lib/dtos/status-effect/status-effect.dto.js';
-  import type { Renderers } from '$lib/render/index.js';
-  import type { StatusEffectManagerEntryDto } from '$lib/dtos/status-effect/status-effect-manager-entry.dto.js';
+  import type { AbilityDto } from '#lib/dtos/ability/ability.dto.js';
+  import type { AbilityUnlockDto } from '#lib/dtos/progression/ability-unlock.dto.js';
+  import type { StatusEffectDto } from '#lib/dtos/status-effect/status-effect.dto.js';
+  import type { Renderers } from '#lib/render/index.js';
+  import type { StatusEffectManagerEntryDto } from '#lib/dtos/status-effect/status-effect-manager-entry.dto.js';
   import { StatusEffectOperator } from '../../types/enums/status-effect-operator.js';
   import { StatusEffectType } from '../../types/enums/status-effect-type.js';
 
@@ -44,17 +44,6 @@
     statusEffect: StatusEffectDto,
     statusEffectManagerEntry: StatusEffectManagerEntryDto,
   ) {
-    let replacedValue;
-    if (statusEffectManagerEntry.OperatorType === StatusEffectOperator.Add) {
-      if (statusEffect.baseValue < 0) {
-        replacedValue = statusEffect.baseValue.toString();
-      } else {
-        replacedValue = `+${statusEffect.baseValue}`;
-      }
-    } else {
-      replacedValue = `${statusEffect.baseValue}`;
-    }
-
     const replacerIndexMap: Record<number, string | string[]> = {
       0: statusEffect.baseValue.toString(),
       1: statusEffect.extraValue.toString(),
@@ -175,13 +164,14 @@
       {:else}
         <p class="italic">No ability description</p>
       {/if}
-      {#each abilityUnlock.addedAbility.upgradeDescriptions as upgrade}
-        {#each upgrade.replaceAll(/(\n+)/g, '\n').split('\n') as part}
+      {#each abilityUnlock.addedAbility.upgradeDescriptions as upgrade, index (index)}
+        {#each upgrade.replaceAll(/(\n+)/g, '\n').split('\n') as part, index (index)}
+          <!-- eslint-disable-next-line svelte/no-at-html-tags -->
           <p>{@html part}</p>
         {/each}
       {/each}
       <hr class="my-4 border-foreground" />
-      {#each rendered as effect}
+      {#each rendered as effect, index (index)}
         <p>{effect}</p>
       {/each}
     {:catch e}

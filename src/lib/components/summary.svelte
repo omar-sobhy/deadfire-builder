@@ -1,11 +1,11 @@
 <script lang="ts">
-  import * as Card from '$lib/components/ui/card/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
 
-  import { getDeadfireContext } from '$lib/context.svelte.js';
-  import type { AbilityUnlockDto } from '$lib/dtos/progression/ability-unlock.dto.js';
+  import { getDeadfireContext } from '#lib/context.svelte.js';
+  import type { AbilityUnlockDto } from '#lib/dtos/progression/ability-unlock.dto.js';
   import AbilityIcon from './ability-icon.svelte';
-  import * as Tooltip from '$lib/components/ui/tooltip/index.js';
-  import { unlockIsFor } from '$lib/utils.js';
+  import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+  import { unlockIsFor } from '#lib/utils.js';
   import { UnlockStyle } from '../../types/enums/unlock-style.js';
 
   const statNames = [
@@ -28,7 +28,6 @@
     selectedMulticlass,
     selectedMultiSubclass,
     selectedAbilities,
-    autoAbilities,
   } = $derived(context);
 
   const attributes = $derived(context.modifiedAttributes());
@@ -95,7 +94,7 @@
         </div>
         <div class="grid grid-cols-2 gap-x-3 w-auto">
           <div class="font-bold col-span-2 text-center">Attributes</div>
-          {#each statNames as stat}
+          {#each statNames as stat (stat)}
             <div class="capitalize text-right">{stat}</div>
             <div>{attributes[stat]}</div>
           {/each}
@@ -125,7 +124,7 @@
     <Card.Header class="text-center font-bold">Abilities</Card.Header>
     <Card.Content>
       <div class="columns-2">
-        {#each indexes as level}
+        {#each indexes as level (level)}
           <Tooltip.Provider>
             <Tooltip.Root>
               <div class="flex flex-row gap-2">
@@ -142,7 +141,7 @@
                     {level}
                   </text>
                 </svg>
-                {#each sortedAbilities[level] as ability}
+                {#each sortedAbilities[level] as ability, index (index)}
                   <AbilityIcon {ability} />
                 {/each}
               </div>

@@ -1,6 +1,6 @@
 import { StatusEffectType } from '../../types/enums/status-effect-type.js';
 import type { Renderer } from './renderer.js';
-import { Logger } from '$lib/utils.js';
+import { Logger } from '#lib/utils.js';
 
 interface RendererModule {
   default: {

@@ -1,9 +1,9 @@
-import type { ChangeFormEffectDto } from '$lib/dtos/status-effect/change-form-effect.dto.js';
+import type { ChangeFormEffectDto } from '#lib/dtos/status-effect/change-form-effect.dto.js';
 import {
   changeFormEffectGameDataSchema,
   type ChangeFormEffectGameData,
-} from '$lib/parsing/schemas/status-effect/gamedata/change-form-effect.gamedata.js';
-import { Logger } from '$lib/utils.js';
+} from '#lib/parsing/schemas/status-effect/gamedata/change-form-effect.gamedata.js';
+import { Logger } from '#lib/utils.js';
 import { Parser } from '../parser.js';
 import { StatusEffectParser } from './status-effect.parser.js';
 

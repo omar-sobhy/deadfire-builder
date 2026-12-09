@@ -1,5 +1,5 @@
-import { DeadfireDbInstance } from '$lib/server/db-instance.js';
-import { error, json, type RequestHandler } from '@sveltejs/kit';
+import { DeadfireDbInstance } from '#lib/server/db-instance.js';
+import { error, type RequestHandler } from '@sveltejs/kit';
 
 export const POST: RequestHandler = async ({ request }) => {
   const db = await DeadfireDbInstance();
@@ -11,10 +11,10 @@ export const POST: RequestHandler = async ({ request }) => {
   }
 
   if ((body.ids as string[]).length === 0) {
-    return json([]);
+    return Response.json([]);
   }
 
   const statuses = await db.statusEffects.getAll({ ids: body.ids as string[] });
 
-  return json(statuses.map((s) => s.data));
+  return Response.json(statuses.map((s) => s.data));
 };

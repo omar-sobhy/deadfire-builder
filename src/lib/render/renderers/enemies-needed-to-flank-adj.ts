@@ -1,5 +1,5 @@
-import type { StatusEffectDto } from '$lib/dtos/status-effect/status-effect.dto.js';
-import { Renderer } from '$lib/render/renderer.js';
+import type { StatusEffectDto } from '#lib/dtos/status-effect/status-effect.dto.js';
+import { Renderer } from '#lib/render/renderer.js';
 import { StatusEffectType } from '../../../types/enums/status-effect-type.js';
 
 export default class EnemiesNeededToFlankAdj extends Renderer {

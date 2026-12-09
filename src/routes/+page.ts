@@ -1,9 +1,9 @@
-import type { ClassDto } from '$lib/dtos/character/class.dto.js';
-import type { CultureDto } from '$lib/dtos/character/culture.dto.js';
-import type { RaceDto } from '$lib/dtos/character/race.dto.js';
-import type { SubclassDto } from '$lib/dtos/character/subclass.dto.js';
-import type { SubraceDto } from '$lib/dtos/character/subrace.dto.js';
-import type { StatusEffectManagerEntryDto } from '$lib/dtos/status-effect/status-effect-manager-entry.dto.js';
+import type { ClassDto } from '#lib/dtos/character/class.dto.js';
+import type { CultureDto } from '#lib/dtos/character/culture.dto.js';
+import type { RaceDto } from '#lib/dtos/character/race.dto.js';
+import type { SubclassDto } from '#lib/dtos/character/subclass.dto.js';
+import type { SubraceDto } from '#lib/dtos/character/subrace.dto.js';
+import type { StatusEffectManagerEntryDto } from '#lib/dtos/status-effect/status-effect-manager-entry.dto.js';
 import type { SavedBuild } from '../types/saved-build.js';
 import type { PageLoad } from './$types';
 

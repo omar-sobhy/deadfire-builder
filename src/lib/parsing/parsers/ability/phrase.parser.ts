@@ -1,8 +1,8 @@
 import {
   phraseGameDataSchema,
   type PhraseGameData,
-} from '$lib/parsing/schemas/abilities/gamedata/phrase.gamedata.js';
-import { Logger } from '$lib/utils.js';
+} from '#lib/parsing/schemas/abilities/gamedata/phrase.gamedata.js';
+import { Logger } from '#lib/utils.js';
 import { Parser } from '../parser.js';
 
 export class PhraseParser extends Parser<PhraseGameData> {
@@ -33,6 +33,7 @@ export class PhraseParser extends Parser<PhraseGameData> {
         statusEffects: mapped,
         description: description?.defaultText,
         displayName: displayName?.defaultText,
+        isPassive: false,
       };
     }
   }

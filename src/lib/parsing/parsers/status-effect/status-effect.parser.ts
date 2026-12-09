@@ -1,10 +1,11 @@
-import type { StatusEffectDto } from '$lib/dtos/status-effect/status-effect.dto.js';
-import type { StatusEffectComponent } from '$lib/parsing/schemas/status-effect/components/status-effect.component.js';
+import type { StatusEffectDto } from '#lib/dtos/status-effect/status-effect.dto.js';
+import type { StatusEffectComponent } from '#lib/parsing/schemas/status-effect/components/status-effect.component.js';
 import {
   type StatusEffectGameData,
   statusEffectGameDataSchema,
-} from '$lib/parsing/schemas/status-effect/gamedata/status-effect.gamedata.js';
-import { Logger } from '$lib/utils.js';
+} from '#lib/parsing/schemas/status-effect/gamedata/status-effect.gamedata.js';
+import { Logger } from '#lib/utils.js';
+import { StatusEffectChildUsageType } from '../../../../types/enums/status-effect-child-usage-type.js';
 import { Parser } from '../parser.js';
 
 export class StatusEffectParser extends Parser<StatusEffectGameData> {
@@ -34,6 +35,8 @@ export class StatusEffectParser extends Parser<StatusEffectGameData> {
       raceName: statusEffect.RaceValue,
       statusEffectTypeValue: statusEffect.StatusEffectTypeValue,
       weaponTypeValue: statusEffect.WeaponTypeValue,
+      // TODO: should be read from parsed data
+      useStatusEffectValueAs: StatusEffectChildUsageType.Transfer,
     };
   }
 

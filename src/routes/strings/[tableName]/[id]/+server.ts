@@ -1,5 +1,5 @@
-import { DeadfireDbInstance } from '$lib/server/db-instance.js';
-import { error, json, type RequestHandler } from '@sveltejs/kit';
+import { DeadfireDbInstance } from '#lib/server/db-instance.js';
+import { error, type RequestHandler } from '@sveltejs/kit';
 
 export const GET: RequestHandler = async ({ params }) => {
   const db = await DeadfireDbInstance();
@@ -32,5 +32,5 @@ export const GET: RequestHandler = async ({ params }) => {
     error(404, 'Record not found');
   }
 
-  return json(record);
+  return Response.json(record);
 };

@@ -1,8 +1,8 @@
 import {
   cultureGameDataSchema,
   type CultureGameData,
-} from '$lib/parsing/schemas/culture/culture.gamedata.js';
-import { Logger } from '$lib/utils.js';
+} from '#lib/parsing/schemas/culture/culture.gamedata.js';
+import { Logger } from '#lib/utils.js';
 import { Parser } from '../parser.js';
 
 export class CultureParser extends Parser<CultureGameData> {

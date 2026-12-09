@@ -8,10 +8,10 @@ import { hideBin } from 'yargs/helpers';
 import { inspect } from 'node:util';
 import { Logger, type LogLevelString } from '../lib/utils.js';
 import type { ParsedStringTable, StringTableEntry } from '../types/gamedata/stringtable.js';
-import * as Parsing from '$lib/parsing/index.js';
-import { Parser } from '$lib/parsing/parsers/parser.js';
-import { CouchdbDeadfireDb } from '$lib/db/couchdb/index.js';
-import { type DeadfireDb } from '$lib/db/index.js';
+import * as Parsing from '#lib/parsing/index.js';
+import { Parser } from '#lib/parsing/parsers/parser.js';
+import { CouchdbDeadfireDb } from '#lib/db/couchdb/index.js';
+import { type DeadfireDb } from '#lib/db/index.js';
 import Nano from 'nano';
 
 async function parseGamedata(root: string, db: DeadfireDb) {

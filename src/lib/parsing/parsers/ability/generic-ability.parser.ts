@@ -1,8 +1,8 @@
 import {
   genericAbilityGameDataSchema,
   type GenericAbilityGameData,
-} from '$lib/parsing/schemas/index.js';
-import { Logger } from '$lib/utils.js';
+} from '#lib/parsing/schemas/index.js';
+import { Logger } from '#lib/utils.js';
 import { Parser } from '../parser.js';
 
 export class GenericAbilityParser extends Parser<GenericAbilityGameData> {

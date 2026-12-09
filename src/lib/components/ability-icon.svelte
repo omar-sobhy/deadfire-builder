@@ -1,13 +1,11 @@
 <script lang="ts">
-  import * as Tooltip from '$lib/components/ui/tooltip';
-  import * as Dialog from '$lib/components/ui/dialog';
-  import type { AbilityDto } from '$lib/dtos/ability/ability.dto.js';
-  import type { Renderers } from '$lib/render/index.js';
-  import type { AbilityUnlockDto } from '$lib/dtos/progression/ability-unlock.dto.js';
-  import type { StatusEffectDto } from '$lib/dtos/status-effect/status-effect.dto.js';
+  import * as Tooltip from '#lib/components/ui/tooltip/index.ts';
+  import * as Dialog from '#lib/components/ui/dialog/index.ts';
+  import type { AbilityDto } from '#lib/dtos/ability/ability.dto.js';
+  import type { AbilityUnlockDto } from '#lib/dtos/progression/ability-unlock.dto.js';
+  import type { StatusEffectDto } from '#lib/dtos/status-effect/status-effect.dto.js';
   import AbilityDescription from './ability-description.svelte';
-  import type { StatusEffectManagerEntryDto } from '$lib/dtos/status-effect/status-effect-manager-entry.dto.js';
-  import { getDeadfireContext } from '$lib/context.svelte.js';
+  import { getDeadfireContext } from '#lib/context.svelte.js';
 
   interface Props {
     ability: AbilityUnlockDto;
@@ -46,6 +44,7 @@
     return rendered.concat(children.flat());
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async function render(abilityUnlock: AbilityDto) {
     const { statusEffects } = abilityUnlock;
 
@@ -72,7 +71,7 @@
     <Dialog.Root bind:open={isOpen}>
       <Dialog.Trigger onclick={(e) => e.preventDefault()} onmousedown={handleClick}>
         <object
-          title={ability.addedAbility?.displayName!}
+          title={ability.addedAbility?.displayName ?? 'Unknown ability name'}
           data="/icons/{ability.icon.split('/').toReversed()[0]}"
           class="size-10 hover:cursor-pointer"
         >

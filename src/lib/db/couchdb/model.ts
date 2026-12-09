@@ -1,7 +1,7 @@
 import type { GetAllOpts, GetOpts, Model, PutOpts } from '../interfaces';
 import type { DocumentScope } from 'nano';
 import type { CreateOpts } from './index.js';
-import { containsValue } from '$lib/utils.js';
+import { containsValue } from '#lib/utils.js';
 
 export abstract class CouchdbModel<O> implements Model<O> {
   public db?: DocumentScope<{ id: string | number; data: O }>;

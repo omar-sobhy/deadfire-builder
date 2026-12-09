@@ -1,9 +1,9 @@
-import type { CharacterSubclassComponent } from '$lib/parsing/schemas/classes/components/character-subclass.component.js';
+import type { CharacterSubclassComponent } from '#lib/parsing/schemas/classes/components/character-subclass.component.js';
 import {
   characterSubclassGameDataSchema,
   type CharacterSubclassGameData,
-} from '$lib/parsing/schemas/index.js';
-import { Logger } from '$lib/utils.js';
+} from '#lib/parsing/schemas/index.js';
+import { Logger } from '#lib/utils.js';
 import { Parser } from '../parser.js';
 
 export class SubclassParser extends Parser<CharacterSubclassGameData> {

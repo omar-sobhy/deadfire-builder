@@ -1,4 +1,4 @@
-import { baseStatsGameDataSchema, type BaseStatsGameData } from '$lib/parsing/schemas/index.js';
+import { baseStatsGameDataSchema, type BaseStatsGameData } from '#lib/parsing/schemas/index.js';
 import { Parser } from '../parser.js';
 
 export class BaseStatsParser extends Parser<BaseStatsGameData> {

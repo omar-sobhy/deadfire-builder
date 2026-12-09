@@ -1,7 +1,7 @@
 import {
   classProgressionGameDataSchema,
   type ClassProgressionGameData,
-} from '$lib/parsing/schemas/progression/gamedata/class-progression.gamedata.js';
+} from '#lib/parsing/schemas/progression/gamedata/class-progression.gamedata.js';
 import { Parser } from '../parser.js';
 
 export class UnlockParser extends Parser<ClassProgressionGameData> {
